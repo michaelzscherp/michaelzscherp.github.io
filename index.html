@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Zscherp: Graphics Projects</title>
+  <meta name="description" content="Personal projects in real-time graphics, ray tracing and GIS: Vulkan, OpenGL, C++, Qt and Java.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="intro">
+  <h1>Michael Zscherp</h1>
+  <p class="tagline">Interested in computer graphics, parallel programming and GIS.</p>
+  <p>A selection of my personal projects: real-time rendering with Vulkan and OpenGL, a ray
+    tracer written from scratch, and an art editor in C++ and Qt. The source code of each
+    is on GitHub.</p>
+  <nav>
+    <a href="#voxel">Voxel Engine</a>
+    <a href="#mapviewer">Map Viewer</a>
+    <a href="#caustics">Caustics Raytracer</a>
+    <a href="#stencil">Stencil Art Editor</a>
+    <a class="github" href="https://github.com/michaelzscherp">GitHub profile</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="project" id="voxel">
+  <div class="head">
+    <h2>Voxel Engine</h2>
+    <p class="stack">Java · OpenGL (LWJGL 2)</p>
+  </div>
+  <p class="lead">Three engines written while learning real-time graphics.</p>
+  <div class="parts">
+    <figure>
+      <img src="img/voxel-blockworld.jpg" width="800" height="450"
+           alt="Block terrain fading into the fog">
+      <figcaption><strong>Block world.</strong> A Minecraft-like world with endless noise
+        terrain generated in chunks around the player, and first-person movement with
+        collision.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/voxel-godrays.webp" width="640" height="360"
+           alt="Animation: god rays through a row of pillars">
+      <figcaption><strong>God rays.</strong> Screen-space light scattering from a
+        depth-based occlusion mask and a radial blur, after bloom and depth blur, with
+        normal-mapped blocks.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/voxel-terrain-editor.webp" width="640" height="360"
+           alt="Animation: sculpting a mountain range with three brush sizes">
+      <figcaption><strong>Terrain editor.</strong> A deferred renderer with picking from the
+        G-buffer, highlight outlines in post-processing and a Gaussian terrain
+        brush.</figcaption>
+    </figure>
+  </div>
+  <div class="body">
+    <a class="repo" href="https://github.com/michaelzscherp/VoxelEngine">Source on GitHub</a>
+  </div>
+</section>
+
+<section class="project" id="mapviewer">
+  <div class="head">
+    <h2>Map Viewer</h2>
+    <p class="stack">Vulkan 1.4 · C++20 · Qt 6 · Slang</p>
+  </div>
+  <figure class="main">
+    <img src="img/mapviewer-app.jpg" width="1400" height="788" loading="lazy"
+         alt="Map Viewer with the layer panel: Western Alps in satellite imagery with hillshading">
+  </figure>
+  <div class="thumbs two">
+    <img src="img/mapviewer-relief.jpg" width="800" height="466" loading="lazy"
+         alt="Colored relief with hillshading">
+    <img src="img/mapviewer-night.jpg" width="800" height="498" loading="lazy"
+         alt="The world at night from the night lights layer">
+  </div>
+  <div class="body">
+    <p>A desktop map viewer that streams the whole earth as a Web Mercator tile pyramid.
+      Elevation, satellite imagery and night lights are layers that are stacked, blended
+      and shaded on the GPU. A learning project for modern Vulkan: every Vulkan object is
+      created explicitly through my own thin RAII wrappers.</p>
+    <ul>
+      <li>Tile streaming from zoom 0 to 15: GPU tile LRU, deferred deletion, parent-tile
+        fallback, disk cache, decoding on a thread pool</li>
+      <li>Texture uploads on the dedicated transfer queue: staging ring buffer, timeline
+        semaphore, queue family ownership transfer</li>
+      <li>Hillshading per fragment, corrected for Mercator's scale distortion; blend modes
+        as pipeline blend state</li>
+      <li>Dynamic rendering, synchronization2, push descriptors; reusable core libraries
+        without a Qt dependency</li>
+    </ul>
+    <a class="repo" href="https://github.com/michaelzscherp/MapViewer">Source on GitHub</a>
+  </div>
+  <p class="credit">Imagery: Sentinel-2 cloudless 2020 by EOX IT Services GmbH (contains
+    modified Copernicus Sentinel data 2020),
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>;
+    NASA GIBS; terrain: AWS Terrain Tiles (Mapzen).</p>
+</section>
+
+<section class="project" id="caustics">
+  <div class="head">
+    <h2>Caustics Raytracer</h2>
+    <p class="stack">Java · CPU ray tracing</p>
+  </div>
+  <div class="thumbs two square">
+    <img src="img/caustics-waves.webp" width="560" height="560" loading="lazy"
+         alt="Animation: a sphere floating on waves, with caustics moving on the sea floor">
+    <img src="img/caustics-closeup.jpg" width="500" height="500" loading="lazy"
+         alt="Close-up of reflections and caustic highlights">
+  </div>
+  <div class="body">
+    <p>A ray tracer written from scratch in plain Java, without graphics libraries. It
+      renders an animated ocean scene: a sphere floating on Gerstner waves, with
+      reflection, refraction and photon-mapped caustics on the sea floor.</p>
+    <ul>
+      <li>Recursive reflection and refraction rays (Snell's law)</li>
+      <li>Water as a sum of four Gerstner waves on a 400 × 400 triangle grid; rays only
+        test the grid cells within the wave amplitude around their hit on the flat
+        water plane</li>
+      <li>Caustics from photons shot through the waves, stored in a uniform grid on the sea
+        floor and gathered by density at shading time</li>
+    </ul>
+    <a class="repo" href="https://github.com/michaelzscherp/CausticsRaytracer">Source on GitHub</a>
+  </div>
+</section>
+
+<section class="project" id="stencil">
+  <div class="head">
+    <h2>Stencil Art Editor</h2>
+    <p class="stack">C++17 · Qt 6</p>
+  </div>
+  <figure class="main">
+    <img src="img/stencil-editor.jpg" width="1400" height="875" loading="lazy"
+         alt="The editor with the painting history and stencil settings">
+  </figure>
+  <div class="thumbs two square">
+    <img src="img/stencil-rings.jpg" width="800" height="800" loading="lazy"
+         alt="Two ring stencils painted with warm and cool radial gradients">
+    <img src="img/stencil-fold.jpg" width="800" height="800" loading="lazy"
+         alt="Two perspective-distorted stripe stencils forming a bent grid">
+  </div>
+  <div class="body">
+    <p>An editor for planning op-art paintings made with tape stencils. Stripe, ring and
+      wave stencils are layered over the canvas to produce moiré patterns. The editor
+      records the painting as an editable sequence and exports it as a step-by-step recipe
+      with real-world measurements.</p>
+    <ul>
+      <li>Analytic coverage sampling: stencils are computed per pixel and box-filtered over
+        the pixel footprint, so edges stay smooth at any zoom and dense regions don't
+        alias</li>
+      <li>Perspective corner pin as a homography that keeps the tape width constant</li>
+      <li>Replayable, editable painting history with undo; multithreaded preview</li>
+    </ul>
+    <a class="repo" href="https://github.com/michaelzscherp/StencilArtEditor">Source on GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="https://github.com/michaelzscherp">github.com/michaelzscherp</a>
+</footer>
+
+</body>
+</html>
